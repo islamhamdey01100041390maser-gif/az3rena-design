@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>az3rena design | ازعرينا ديزاين - معرض الأعمال والخدمات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #070812;
+      --bg-card: #101324;
+      --bg-card-hover: #171c36;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #b026ff;
+      --neon-pink: #ff2a85;
+      --text-main: #f5f7ff;
+      --text-muted: #9aa3c7;
+      --border-glow: rgba(0, 240, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(176, 38, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(255, 42, 133, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 8, 18, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #05060d;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #060711;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(176, 38, 255, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border: 1px solid var(--border-glow);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(176, 38, 255, 0.14);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      color: #e4b8ff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 54px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #060711;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border-color: transparent;
+    }
+
+    /* Portfolio Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-thumb {
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .thumb-1 {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(176, 38, 255, 0.25));
+    }
+
+    .thumb-2 {
+      background: linear-gradient(135deg, rgba(176, 38, 255, 0.25), rgba(255, 42, 133, 0.22));
+    }
+
+    .thumb-3 {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(255, 42, 133, 0.22));
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Calculator & Info Box */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.06);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #090b17;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .calc-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .price-box strong {
+      font-size: 1.6rem;
+      color: var(--neon-cyan);
+      margin: 0 6px;
+    }
+
+    /* Contact & Payment */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: var(--neon-cyan);
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AZ3RENA</span>
+        <span>az3rena design | ازعرينا ديزاين</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#portfolio">معرض الأعمال</a>
+        <a href="#calculator">حاسبة الأسعار</a>
+        <a href="#contact">التواصل والدفع</a>
+      </nav>
+
+      <a href="https://wa.me/201100041390" target="_blank" rel="noopener" class="btn btn-primary">
+        تواصل واتساب
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="tag">تصميم جرافيك • مونتاج • هويات بصرية • بوسترات</span>
+        <h1>
+          إبداع بصري يليق بعلامتك في
+          <span class="gradient-text">ازعرينا ديزاين</span>
+        </h1>
+        <p>
+          تصميم بوسترات المناسبات والفعاليات، بانرات المحلات التجارية، الشعارات المخصصة، ومعالجة الصور والمونتاج بأسلوب احترافي يبرز حضورك.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">استعرض الأعمال</a>
+          <a href="#calculator" class="btn btn-outline">احسب تكلفة مشروعك</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <h2>معرض الأعمال</h2>
+          <p>نماذج مختارة من أعمال التصميم والمونتاج والهويات البصرية</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="posters">بوسترات وبانرات</button>
+          <button class="filter-btn" data-filter="logos">شعارات وهويات</button>
+          <button class="filter-btn" data-filter="manipulation">مونتاج ومعالجة صور</button>
+        </div>
+
+        <div class="grid" id="portfolioGrid">
+          <article class="card" data-category="posters">
+            <div class="card-thumb thumb-1">بوسترات فعاليات ومناسبات</div>
+            <div class="card-body">
+              <span class="card-category">بوسترات وبانرات</span>
+              <h3 class="card-title">تصميمات المناسبات والحفلات</h3>
+              <p class="card-desc">بوسترات دعائية عالية الدقة بإضاءة وتأثيرات بصرية جذابة للنشر والطباعة.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="posters">
+            <div class="card-thumb thumb-2">بانرات تجارية ومحلات</div>
+            <div class="card-body">
+              <span class="card-category">بوسترات وبانرات</span>
+              <h3 class="card-title">واجهات وبانرات المحلات</h3>
+              <p class="card-desc">تصميمات دعائية واضحة ومميزة للمحلات والأنشطة التجارية والخدمات.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="logos">
+            <div class="card-thumb thumb-3">شعارات وهويات بصرية</div>
+            <div class="card-body">
+              <span class="card-category">شعارات وهويات</span>
+              <h3 class="card-title">شعارات مخصصة للعلامات</h3>
+              <p class="card-desc">ابتكار شعارات وهويات بصرية متناسقة تعبر عن هوية مشروعك أو صفحتك.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="manipulation">
+            <div class="card-thumb thumb-2">دمج ومعالجة صور ومونتاج</div>
+            <div class="card-body">
+              <span class="card-category">مونتاج ومعالجة صور</span>
+              <h3 class="card-title">دمج احترافي وفيديوهات ترويجية</h3>
+              <p class="card-desc">معالجة صور ودمج عناصر بصرية وتجهيز مقاطع ترويجية تناسب منصات التواصل.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <h2>حاسبة الأسعار التقديرية</h2>
+          <p>اختر نوع الخدمة والكمية للحصول على تقدير فوري وإرساله مباشرة عبر واتساب</p>
+        </div>
+
+        <div class="panel">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="serviceType">نوع الخدمة</label>
+              <select id="serviceType">
+                <option value="200" data-name="بوستر / بانر">تصميم بوستر أو بانر (200 ج.م)</option>
+                <option value="350" data-name="شعار / لوجو">تصميم شعار / لوجو مخصص (350 ج.م)</option>
+                <option value="250" data-name="معالجة ودمج صور">معالجة ودمج صور (250 ج.م)</option>
+                <option value="400" data-name="مونتاج / برومو فيديو">مونتاج أو برومو فيديو (400 ج.م)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="quantity">عدد التصاميم / المقاطع</label>
+              <input type="number" id="quantity" min="1" max="50" value="1" />
+            </div>
+
+            <div class="field">
+              <label for="rushDelivery">سرعة التنفيذ</label>
+              <select id="rushDelivery">
+                <option value="1" data-name="عادي">تنفيذ عادي</option>
+                <option value="1.25" data-name="مستعجل (+25%)">تنفيذ مستعجل (+25%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="price-box">
+              <span>التكلفة التقديرية:</span>
+              <strong id="totalPrice">200</strong>
+              <span>ج.م</span>
+            </div>
+            <a id="orderWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+              اطلب بالعرض ده على واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>التواصل وطرق الدفع</h2>
+          <p>تواصل مباشرة لتأكيد التفاصيل أو بدء تنفيذ مشروعك</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>بيانات التواصل</h3>
+            <ul>
+              <li><strong>الاسم التجاري:</strong> az3rena design | ازعرينا ديزاين</li>
+              <li><strong>واتساب / هاتف:</strong> <a href="tel:01100041390">01100041390</a></li>
+              <li><strong>إنستغرام وثريدز:</strong> @az3rena_montaj.design.official</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>طرق الدفع المتاحة</h3>
+            <ul>
+              <li>• فودافون كاش / المحافظ الإلكترونية</li>
+              <li>• إنستا باي (InstaPay)</li>
+              <li>• الاتفاق المباشر حسب حجم المشروع</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      جميع الحقوق محفوظة © <span id="year"></span> az3rena design — ازعرينا ديزاين
+    </div>
+  </footer>
+
+  <script>
+    // فلترة معرض الأعمال
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#portfolioGrid .card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+
+    // حاسبة الأسعار وربطها بواتساب
+    const serviceEl = document.getElementById('serviceType');
+    const qtyEl = document.getElementById('quantity');
+    const rushEl = document.getElementById('rushDelivery');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const orderBtn = document.getElementById('orderWhatsappBtn');
+
+    function updateCalculator() {
+      const unitPrice = parseFloat(serviceEl.value) || 0;
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      const multiplier = parseFloat(rushEl.value) || 1;
+      const total = Math.round(unitPrice * qty * multiplier);
+
+      totalPriceEl.textContent = total;
+
+      const serviceName = serviceEl.options[serviceEl.selectedIndex].dataset.name;
+      const rushName = rushEl.options[rushEl.selectedIndex].dataset.name;
+      const message = encodeURIComponent(
+        `مرحباً ازعرينا ديزاين، أود طلب خدمة: ${serviceName}، العدد: ${qty}، نوع التنفيذ: ${rushName}، التكلفة التقديرية: ${total} ج.م.`
+      );
+      orderBtn.href = `https://wa.me/201100041390?text=${message}`;
+    }
+
+    serviceEl.addEventListener('change', updateCalculator);
+    qtyEl.addEventListener('input', updateCalculator);
+    rushEl.addEventListener('change', updateCalculator);
+    updateCalculator();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
