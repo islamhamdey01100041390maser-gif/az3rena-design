@@ -121,12 +121,6 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        input[type="radio"]:checked + .radio-card {
-            border-color: #00f0ff;
-            background: linear-gradient(145deg, rgba(0, 240, 255, 0.14), rgba(184, 41, 255, 0.12));
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-        }
     </style>
 </head>
 <body class="cyber-grid selection:bg-cyanNeon selection:text-obsidian">
@@ -643,7 +637,6 @@
          9. INTERACTIVE SCRIPTS
     =========================================== -->
     <script>
-        // Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileBtn.addEventListener('click', () => {
@@ -653,7 +646,6 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Dynamic Typed Specialty
         const specialties = [
             'بوسترات الحفلات والمهرجانات',
             'يفط المحلات والهوية التجارية',
@@ -667,7 +659,6 @@
             typedEl.textContent = specialties[specIndex];
         }, 2800);
 
-        // Portfolio Items
         const portfolioItems = [
             {
                 id: 1,
@@ -789,7 +780,6 @@
             }
         });
 
-        // Select Package from Services
         function selectPackage(pkgName, typeValue) {
             const selectEl = document.getElementById('design-type');
             const notesEl = document.getElementById('design-notes');
@@ -807,7 +797,6 @@
             document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Order Form Submission to WhatsApp
         document.getElementById('order-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('client-name').value.trim();
@@ -817,7 +806,6 @@
             window.open(`https://wa.me/201100041390?text=${msg}`, '_blank');
         });
 
-        // Counters & Scroll Reveal
         const counters = document.querySelectorAll('.counter');
         let countersStarted = false;
 
